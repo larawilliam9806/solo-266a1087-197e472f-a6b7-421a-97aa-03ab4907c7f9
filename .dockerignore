@@ -1,0 +1,15 @@
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+staging
+*.part
+stream_selftest.py
+selftest.py
+demo.sh
+README.md

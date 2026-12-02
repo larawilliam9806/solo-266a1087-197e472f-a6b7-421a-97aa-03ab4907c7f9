@@ -6,6 +6,9 @@ services:
       - "8000:8000"
     environment:
       CACHE_DB_PATH: /data/cache.db
+      # 流式上传的暂存目录: 与数据库同在 cache-data 卷上;
+      # 服务启动时会清空其中的未提交残留(中断/kill -9 留下的 .part)。
+      CACHE_STAGING_DIR: /data/staging
     volumes:
       - cache-data:/data
     healthcheck:

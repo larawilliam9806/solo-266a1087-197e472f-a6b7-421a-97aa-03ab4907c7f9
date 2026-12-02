@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地运行产生的数据库与流式暂存(容器内位于 /data 卷)
+cache.db
+cache.db-wal
+cache.db-shm
+staging/
+*.part
