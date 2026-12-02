@@ -1,0 +1,19 @@
+services:
+  cache-api:
+    build: .
+    image: ci-cache-api
+    ports:
+      - "8000:8000"
+    environment:
+      CACHE_DB_PATH: /data/cache.db
+    volumes:
+      - cache-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+volumes:
+  cache-data:
